@@ -1,12 +1,13 @@
 ;; -*- lexical-binding: t -*-
-;; (setenv "LIBRARY_PATH"
-;;         "/usr/local/Cellar/gcc/16.1.0/lib/gcc/current/gcc/x86_64-apple-darwin25/16:/usr/local/lib/gcc/current:/usr/local/opt/libgccjit/lib/gcc/current:/usr/local/lib")
-
-;; (setenv "COMPILER_PATH"
-;;         "/usr/local/Cellar/gcc/16.1.0/libexec/gcc/x86_64-apple-darwin25/16")
-
-;; (setenv "GCC_EXEC_PREFIX"
-;;         "/usr/local/Cellar/gcc/16.1.0/lib/gcc/current/")
+;; Libraries needed by native compilation
+(when-let* ((gcc-dir (car (last (file-expand-wildcards
+                                 "/usr/local/opt/gcc/lib/gcc/current/gcc/*/*")))))
+  (setenv "LIBRARY_PATH"
+          (string-join (list gcc-dir
+                             "/usr/local/lib/gcc/current"
+                             "/usr/local/opt/libgccjit/lib/gcc/current"
+                             "/usr/local/lib")
+                       ":")))
 
 ;; Remove the gui madness
 (menu-bar-mode t)
@@ -36,6 +37,8 @@
       (expand-file-name "recentf" emacs-cache-dir))
 (setq savehist-file
       (expand-file-name "history" emacs-cache-dir))
+(setq save-place-file
+      (expand-file-name "places" emacs-cache-dir))
 (setq auto-save-list-file-prefix
       (expand-file-name "auto-save-list" emacs-cache-dir))
 (setq package-user-dir
@@ -46,7 +49,7 @@
 (setq eln-cache-dir
       (expand-file-name "eln-cache/" emacs-cache-dir))
 (make-directory eln-cache-dir t)
-(setq native-comp-eln-load-path (list eln-cache-dir))
+(startup-redirect-eln-cache eln-cache-dir)
 (setq backup-dir
       (expand-file-name "backups/" emacs-cache-dir))
 (make-directory backup-dir t)
@@ -57,6 +60,11 @@
 (make-directory auto-save-dir t)
 (setq auto-save-file-name-transforms
       `((".*" ,auto-save-dir t)))
+(setq lock-file-dir
+      (expand-file-name "locks/" emacs-cache-dir))
+(make-directory lock-file-dir t)
+(setq lock-file-name-transforms
+      `((".*" ,lock-file-dir t)))
 (setq multisession-directory
       (expand-file-name "multisession/" emacs-cache-dir))
 (make-directory multisession-directory t)
@@ -71,6 +79,7 @@
 
 (savehist-mode t)
 (recentf-mode t)
+(save-place-mode t)
 
 ;; Disable startup messages
 (setq inhibit-startup-message t)
@@ -92,7 +101,6 @@
 ;;   (add-hook 'after-focus-change-function
 ;;             'garbage-collect))
 (setq gc-cons-threshold (* 512 1024 1024))
-(setq garbage-collection-messages t)
 
 (setq ring-bell-function 'ignore)
 

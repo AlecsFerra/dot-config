@@ -31,9 +31,12 @@
   :init
   (load-theme 'batppuccin-latte t))
 
-;; If we are on a laptop enable battery status in the modeline
-(setq laptop-hostnames '("dhcp-18-248.imdea" "MacBook-Pro.local"))
-(when (member (system-name) laptop-hostnames)
+;; If there is a battery show its status in the modeline
+(require 'battery)
+(when-let* ((status (and battery-status-function
+                         (funcall battery-status-function)))
+            (charge (cdr (assq ?p status)))
+            ((string-match-p "[0-9]" charge)))
   (display-battery-mode t))
 
 (use-package doom-modeline
@@ -66,7 +69,5 @@
                                dashboard-insert-newline
                                ,(dashboard-insert-newline 2)
                                dashboard-insert-init-info))
-  :hook
-  (dashboard-mode . (lambda () (display-line-numbers-mode -1)))
   :init
   (dashboard-setup-startup-hook))

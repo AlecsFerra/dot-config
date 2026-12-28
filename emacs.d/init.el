@@ -4,8 +4,10 @@
 (setq pop-up-frames nil)
 (setq ns-pop-up-frames nil)
 
-;; Line numbers
-(setq-default display-line-numbers t)
+;; Line numbers, only where text is edited
+(dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook
+                bibtex-mode-hook))
+  (add-hook hook #'display-line-numbers-mode))
 (setq-default display-line-numbers-width 3)
 (set-fringe-mode '(0 . nil))
 
@@ -16,9 +18,6 @@
 
 (electric-pair-mode t) ; Auto parens
 
-;; Remove whitespaces on save
-(add-hook 'before-save-hook 'whitespace-cleanup)
-
 ;; Auto-revert
 (global-auto-revert-mode t)
 
@@ -27,6 +26,9 @@
 (setq scroll-step 1)
 (setq scroll-conservatively 10000)
 (setq auto-window-vscroll nil)
+
+;; Stay responsive in files with very long lines
+(global-so-long-mode t)
 
 ;; I press this too often
 (global-unset-key (kbd "C-x C-c"))
@@ -52,6 +54,14 @@
   (exec-path-from-shell-arguments '("-l"))
   :init
   (exec-path-from-shell-initialize))
+
+;; Collect garbage when idle
+(use-package gcmh
+  :custom
+  (gcmh-idle-delay 'auto)
+  (gcmh-high-cons-threshold (* 256 1024 1024))
+  :init
+  (gcmh-mode t))
 
 (defun alecs/load-config-file (file)
   "Load a configuration `FILE` from the user's Emacs directory."

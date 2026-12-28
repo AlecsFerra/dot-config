@@ -22,6 +22,9 @@
  "gr" #'xref-find-references
  "gd" #'evil-goto-definition)
 
+;; Read larger chunks from language servers
+(setq read-process-output-max (* 1024 1024))
+
 (use-package lsp-mode
   :custom
   (lsp-session-file (expand-file-name ".lsp-session-v1" emacs-cache-dir))

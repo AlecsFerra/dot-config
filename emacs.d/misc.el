@@ -4,6 +4,11 @@
   :hook
   (prog-mode . dtrt-indent-mode))
 
+;; Remove trailing whitespace on save, only on edited lines
+(use-package ws-butler
+  :init
+  (ws-butler-global-mode t))
+
 (use-package flyspell
   :custom
   (flyspell-issue-message-flag nil)
@@ -64,7 +69,8 @@
   (require 'embark)
   (let ((embark-default-action-overrides '((buffer . kill-buffer)
                                            (file . embark-recentf-remove)))
-        (embark-pre-action-hook (assq-delete-all 'kill-buffer
-                                                 embark-pre-action-hooks))
+        (embark-pre-action-hooks
+         (assq-delete-all 'kill-buffer
+                          (copy-sequence embark-pre-action-hooks)))
         embark-quit-after-action)
     (embark-dwim arg)))

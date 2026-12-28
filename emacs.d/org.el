@@ -29,20 +29,23 @@
    '((python . t)
      (haskell . t))))
 
+(defun alecs/org-appear-setup ()
+  (add-hook 'evil-insert-state-entry-hook
+            #'org-appear-manual-start nil t)
+  (add-hook 'evil-insert-state-exit-hook
+            #'org-appear-manual-stop nil t))
+
 (use-package org-appear
   :after evil
-  :hook (org-mode . org-appear-mode)
+  :hook
+  (org-mode . org-appear-mode)
+  (org-mode . alecs/org-appear-setup)
   :custom
   (org-appear-trigger 'manual)
   (org-appear-autolinks t)
   (org-appear-autosubmarkers t)
   (org-appear-autokeywords t)
-  (org-appear-autoentities t)
-  :config
-  (add-hook 'evil-insert-state-entry-hook
-            #'org-appear-manual-start nil t)
-  (add-hook 'evil-insert-state-exit-hook
-            #'org-appear-manual-stop nil t))
+  (org-appear-autoentities t))
 
 (defvar org-general-template
   `("g" "General" plain
@@ -151,7 +154,7 @@
   (alecs/leader
     "oc" #'citar-open)
   (alecs/leader
-    :keymaps 'BibTeX-mode-map
+    :keymaps 'bibtex-mode-map
     "oi" #'citar-insert-bibtex)
   (alecs/leader
     :keymaps 'LaTeX-mode-map
