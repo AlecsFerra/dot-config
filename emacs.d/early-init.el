@@ -66,6 +66,8 @@
       (expand-file-name "var/pcache" emacs-cache-dir))
 (setq tramp-persistency-file-name
       (expand-file-name "tramp" emacs-cache-dir))
+(setq treesit-extra-load-path
+      (list (expand-file-name "tree-sitter" emacs-cache-dir)))
 
 (savehist-mode t)
 (recentf-mode t)

@@ -4,6 +4,7 @@ nvim/.netrwhist
 nvim/plugin
 
 zsh/.zcompdump
+zsh/.zsh_sessions/
 
 backup/include.txt
 backup/exclude.txt

@@ -18,6 +18,8 @@ setup_space 1 manage
 setup_space 2 emacs
 setup_space 3 web
 setup_space 4 other
+setup_space 5 spare
+setup_space 6 zotero
 
 yabai -m config layout bsp
 
@@ -37,3 +39,10 @@ yabai -m config mouse_action2 resize
 
 yabai -m config focus_follows_mouse autofocus
 yabai -m config mouse_follows_focus on
+
+yabai -m rule --add label=emacs-space app="^Emacs$" space=emacs
+yabai -m rule --add label=web-space app="^LibreWolf$" space=web
+yabai -m rule --add label=manage-space app="^(Mail|Calendar|Ferdium)$" space=manage
+yabai -m rule --add label=zotero-space app="^Zotero$" space=zotero
+
+yabai -m rule --apply
